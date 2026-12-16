@@ -12,12 +12,14 @@ to use through `pip install grue`.
 pip install grue
 ```
 
-The package contains everything: the Python library and the compiled Rust programs. It needs Python 3.11 or later, on
+The package contains everything a cluster needs: the Python library you write programs with, and the compiled Rust
+programs that run them, `grue control` and `grue node`. It needs Python 3.11 or later, on
 Linux (x86-64 or ARM64, glibc 2.17 or later) or macOS 11 or later (Intel or Apple silicon).
 
 ## Try it on one machine
 
-A cluster is one **control plane**, which decides where tasks run, and a **node** on every machine, which runs them.
+A cluster is one **control plane**, which decides where tasks run, and a **node** on every machine, which starts Python
+workers to run them, keeps their results in memory and sends them to other nodes.
 Start one of each, in two terminals:
 
 ```bash
@@ -48,12 +50,10 @@ print(grue.get([square.remote(i) for i in range(10)]))
 [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]
 ```
 
-`import grue` starts nothing by itself. It connects your program to a node that is already running.
-
 ## Run it on several machines
 
 Install `grue` on every machine, with the same Python and grue versions. Start the control plane on one of them and a
-node on each:
+node on each. Every node joins the cluster by connecting to the control plane:
 
 ```bash
 grue control --listen <control-ip>:50051
