@@ -4,12 +4,12 @@ Grue is a distributed runtime for Python, implemented in Rust. You write ordinar
 across many machines, moves data between them and retries work that fails.
 
 **We plan to open-source Grue.** Until then, this repository holds the documentation, and the compiled programs are free
-to use and install with pip.
+to use through `pip install grue`.
 
 ## Install
 
 ```bash
-pip install grue==0.1.0 --find-links https://github.com/flockscale/gruesort/releases/expanded_assets/v0.1.0
+pip install grue
 ```
 
 The package contains everything a cluster needs: the Python library you write programs with, and the compiled Rust
