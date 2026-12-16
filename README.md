@@ -68,6 +68,12 @@ code on your machines.
 
 ## Where Grue is going
 
+- **Multi-gang scheduling.** A gang is a group of workers that start together or not at all. Grue will schedule several
+  gangs as one job, such as a trainer, its inference servers and its rollout workers in reinforcement learning.
+- **GPU objects.** Tensors will stay in GPU memory and move directly between GPUs, tracked by the same reference counting
+  as every other Grue object.
+- **Elastic clusters.** Grue will add machines when work is waiting and remove them when they are idle, so a stable
+  trainer can run alongside cheap spot machines that come and go.
 - **Topology-aware scheduling.** Grue is meant to know how your machines are connected, from zones and racks down to the
   links between GPUs, and to place work that communicates close together.
 - **Kubernetes.** Grue will run seamlessly inside your existing Kubernetes cluster, next to everything else you run there.
