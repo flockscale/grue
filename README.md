@@ -68,8 +68,9 @@ code on your machines.
 
 ## Where Grue is going
 
-- **Cross-region jobs.** One job, many regions. Grue will keep a trainer on tightly connected GPUs in one region and run
-  its rollout workers wherever GPUs are available, sending them new weights as training goes on.
+- **Cross-region jobs with gang scheduling.** One job, many regions. A gang is a group of workers that start together or
+  not at all. Grue will keep each gang inside one region and spread the job across several: the trainer on tightly
+  connected GPUs, and rollout workers wherever GPUs are available, receiving new weights as training goes on.
 - **Multi-gang scheduling.** A reinforcement learning job has several groups of workers: a trainer, inference servers,
   rollout workers. Grue will treat them as one job, but let each group have its own placement, grow or shrink, and
   recover from failures on its own.
