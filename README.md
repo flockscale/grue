@@ -72,9 +72,6 @@ code on your machines.
   links between GPUs, and to place work that communicates close together.
 - **Kubernetes.** Grue will run seamlessly inside your existing Kubernetes cluster, next to everything else you run there.
 
-These are in development and not in the current package. Today Grue places tasks by the CPU and memory they need and by
-where their input data already is.
-
 ## Built with Grue
 
 [GrueSort](https://github.com/flockscale/gruesort) sorts 100 TB on 40 machines, and is our entry to the 2026 CloudSort
